@@ -1,0 +1,322 @@
+/* =================================
+   1. GENERAL STYLING
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #FFF6E9;
+    color: #4A2C21;
+    line-height: 1.6;
+}
+
+/* =================================
+   2. NAVIGATION BAR
+================================= */
+
+header {
+    background-color: #4A2C21;
+    color: white;
+    padding: 18px 7%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.navbar h1 {
+    font-size: 26px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+}
+
+.navbar a:hover {
+    color: #E8A33D;
+}
+
+/* =================================
+   3. HOME SECTION
+================================= */
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(120deg, #f5d5a5, #fff0d9);
+}
+
+.hero h2 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+/* =================================
+   4. BUTTON DESIGN
+================================= */
+
+.btn {
+    display: inline-block;
+    background-color: #E8A33D;
+    color: #4A2C21;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #d58c22;
+    transform: translateY(-2px);
+}
+
+/* =================================
+   5. COMMON SECTION
+================================= */
+
+section {
+    padding: 55px 7%;
+}
+
+section h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 30px;
+}
+
+/* =================================
+   6. MENU FILTER BUTTONS
+================================= */
+
+.filters {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.filters button {
+    padding: 10px 16px;
+    margin: 5px;
+    background-color: #4A2C21;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filters button:hover {
+    background-color: #E8A33D;
+    color: #4A2C21;
+}
+
+/* =================================
+   7. MENU CARDS
+================================= */
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background-color: white;
+    border-radius: 12px;
+    padding: 25px 20px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.card .emoji {
+    font-size: 55px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    margin: 8px 0;
+}
+
+.price {
+    color: #5C8D4F;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+/* =================================
+   8. SHOPPING CART
+================================= */
+
+#cart {
+    background-color: #f8e5c8;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 8px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.cart-item button {
+    padding: 7px 12px;
+    margin: 3px;
+    cursor: pointer;
+    border: none;
+    background-color: #E8A33D;
+    color: #4A2C21;
+    border-radius: 4px;
+}
+
+.cart-item button:hover {
+    background-color: #d58c22;
+}
+
+.cart-total {
+    margin: 20px 0;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+/* =================================
+   9. CONTACT FORM
+================================= */
+
+form {
+    max-width: 550px;
+    margin: auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+form input:focus,
+form textarea:focus {
+    outline: 2px solid #E8A33D;
+    border-color: #E8A33D;
+}
+
+form textarea {
+    height: 110px;
+    resize: vertical;
+}
+
+form button {
+    margin-top: 20px;
+}
+
+#form-message {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* =================================
+   10. FOOTER
+================================= */
+
+footer {
+    background-color: #4A2C21;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+/* =================================
+   11. MOBILE RESPONSIVE DESIGN
+================================= */
+
+@media screen and (max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .navbar a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    .hero {
+        padding: 70px 15px;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    section {
+        padding: 40px 5%;
+    }
+
+    section h2 {
+        font-size: 25px;
+    }
+
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    form {
+        padding: 20px;
+    }
+
+}

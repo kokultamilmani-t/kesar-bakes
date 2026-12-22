@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kesar Bakes | Homemade Bakery</title>
+
+<style>
+
+/* GENERAL DESIGN */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #FFF6E9;
+    color: #4A2C21;
+}
+
+header {
+    background: #4A2C21;
+    color: white;
+    padding: 18px 7%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+}
+
+.navbar a:hover {
+    color: #E8A33D;
+}
+
+/* HERO SECTION */
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(120deg, #f5d5a5, #fff0d9);
+}
+
+.hero h2 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    background: #E8A33D;
+    color: #4A2C21;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #d58c22;
+}
+
+/* COMMON SECTION */
+
+section {
+    padding: 55px 7%;
+}
+
+section h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 30px;
+}
+
+/* MENU FILTER */
+
+.filters {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.filters button {
+    padding: 10px 16px;
+    margin: 5px;
+    background: #4A2C21;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.filters button:hover {
+    background: #E8A33D;
+    color: #4A2C21;
+}
+
+/* MENU CARDS */
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 3px 10px #00000015;
+}
+
+.card .emoji {
+    font-size: 55px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    margin: 8px 0;
+}
+
+.price {
+    color: #5C8D4F;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.card button {
+    margin-top: 10px;
+}
+
+/* CART */
+
+#cart {
+    background: #f8e5c8;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 8px;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.cart-item button {
+    padding: 6px 10px;
+    cursor: pointer;
+    border: none;
+    background: #E8A33D;
+    border-radius: 4px;
+}
+
+.cart-total {
+    margin: 20px 0;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+/* CONTACT FORM */
+
+form {
+    max-width: 550px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #00000015;
+}
+
+form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+}
+
+form textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+form button {
+    margin-top: 20px;
+}
+
+#form-message {
+    margin-top: 15px;
+    color: #287a35;
+}
+
+/* FOOTER */
+
+footer {
+    background: #4A2C21;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+    }
+
+    .navbar a {
+        margin: 5px;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+
+<nav class="navbar">
+
+<h1>🍰 Kesar Bakes</h1>
+
+<div>
+<a href="#home">Home</a>
+<a href="#menu">Menu</a>
+<a href="#cart">Cart</a>
+<a href="#contact">Contact</a>
+</div>
+
+</nav>
+
+</header>
+
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+<h2>Freshly Baked with Love ❤️</h2>
+
+<p>Delicious homemade cakes, cookies and brownies made with care.</p>
+
+<a href="#menu" class="btn">Explore Our Menu</a>
+
+</section>
+
+
+<!-- MENU -->
+
+<section id="menu">
+
+<h2>Our Bakery Menu</h2>
+
+<div class="filters">
+
+<button onclick="filterMenu('All')">All</button>
+
+<button onclick="filterMenu('Cakes')">Cakes</button>
+
+<button onclick="filterMenu('Cookies')">Cookies</button>
+
+<button onclick="filterMenu('Brownies and cupcakes')">
+Brownies & Cupcakes
+</button>
+
+<button onclick="filterMenu('Healthy bakes')">
+Healthy Bakes
+</button>
+
+</div>
+
+<div class="menu-container" id="menu-container"></div>
+
+</section>
+
+
+<!-- CART -->
+
+<section id="cart">
+
+<h2>Shopping Cart 🛒</h2>
+
+<div id="cart-items"></div>
+
+<div class="cart-total">
+Total: ₹<span id="cart-total">0</span>
+</div>
+
+<button class="btn" onclick="clearCart()">Clear Cart</button>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<h2>Place Your Order Enquiry</h2>
+
+<form id="order-form">
+
+<label for="customer-name">Your Name</label>
+
+<input
+type="text"
+id="customer-name"
+placeholder="Enter your name"
+required
+>
+
+<label for="mobile">Mobile Number</label>
+
+<input
+type="tel"
+id="mobile"
+placeholder="Enter 10-digit mobile number"
+required
+>
+
+<label for="email">Email Address</label>
+
+<input
+type="email"
+id="email"
+placeholder="Enter your email"
+required
+>
+
+<label for="message">Order Details</label>
+
+<textarea
+id="message"
+placeholder="Enter your order details"
+required
+></textarea>
+
+<button type="submit" class="btn">Submit Enquiry</button>
+
+<p id="form-message" aria-live="polite"></p>
+
+</form>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>© 2026 Kesar Bakes | Made with ❤️</p>
+
+</footer>
+
+
+<script>
+
+/* ==================================
+   1. MENU DATA ARRAY
+================================== */
+
+const menuItems = [
+
+{
+id: 1,
+name: "Kesar Pista Cake",
+category: "Cakes",
+price: 650,
+emoji: "🍰",
+description: "Fresh 500g kesar pista cake"
+},
+
+{
+id: 2,
+name: "Chocolate Truffle Cake",
+category: "Cakes",
+price: 600,
+emoji: "🍫",
+description: "Delicious 500g chocolate cake"
+},
+
+{
+id: 3,
+name: "Atta Jaggery Cookies",
+category: "Cookies",
+price: 220,
+emoji: "🍪",
+description: "Healthy 250g cookies"
+},
+
+{
+id: 4,
+name: "Millet Crackers",
+category: "Cookies",
+price: 180,
+emoji: "🥨",
+description: "Crunchy 200g millet crackers"
+},
+
+{
+id: 5,
+name: "Eggless Brownies",
+category: "Brownies and cupcakes",
+price: 360,
+emoji: "🧁",
+description: "Box of 6 brownies"
+},
+
+{
+id: 6,
+name: "Rose Milk Cupcakes",
+category: "Brownies and cupcakes",
+price: 320,
+emoji: "🧁",
+description: "Box of 4 cupcakes"
+},
+
+{
+id: 7,
+name: "Whole Wheat Banana Bread",
+category: "Healthy bakes",
+price: 280,
+emoji: "🍞",
+description: "Fresh homemade banana bread"
+}
+
+];
+
+
+/* ==================================
+   2. DISPLAY MENU
+================================== */
+
+function displayMenu(items) {
+
+const container = document.getElementById("menu-container");
+
+container.innerHTML = "";
+
+items.forEach(item => {
+
+const card = document.createElement("div");
+
+card.className = "card";
+
+card.innerHTML = `
+
+<div class="emoji">${item.emoji}</div>
+
+<h3>${item.name}</h3>
+
+<p>${item.description}</p>
+
+<div class="price">₹${item.price}</div>
+
+<button class="btn" onclick="addToCart(${item.id})">
+Add to Cart
+</button>
+
+`;
+
+container.appendChild(card);
+
+});
+
+}
+
+
+/* ==================================
+   3. MENU FILTER
+================================== */
+
+function filterMenu(category) {
+
+if(category === "All") {
+
+displayMenu(menuItems);
+
+} else {
+
+const filteredItems = menuItems.filter(item => {
+
+return item.category === category;
+
+});
+
+displayMenu(filteredItems);
+
+}
+
+}
+
+
+/* ==================================
+   4. CART AND LOCAL STORAGE
+================================== */
+
+let cart = [];
+
+try {
+
+const savedCart = JSON.parse(localStorage.getItem("kesarCart"));
+
+if(Array.isArray(savedCart)) {
+
+cart = savedCart.filter(item =>
+
+menuItems.some(product => product.id === item.id) &&
+Number.isInteger(item.quantity) &&
+item.quantity > 0
+
+);
+
+}
+
+} catch(error) {
+
+cart = [];
+
+}
+
+
+function saveCart() {
+
+localStorage.setItem("kesarCart", JSON.stringify(cart));
+
+}
+
+
+/* ADD TO CART */
+
+function addToCart(id) {
+
+const product = menuItems.find(item => item.id === id);
+
+const existingItem = cart.find(item => item.id === id);
+
+if(existingItem) {
+
+existingItem.quantity++;
+
+} else {
+
+cart.push({
+
+id: product.id,
+name: product.name,
+price: product.price,
+quantity: 1
+
+});
+
+}
+
+saveCart();
+
+displayCart();
+
+}
+
+
+/* DISPLAY CART */
+
+function displayCart() {
+
+const cartContainer = document.getElementById("cart-items");
+
+cartContainer.innerHTML = "";
+
+let total = 0;
+
+if(cart.length === 0) {
+
+cartContainer.innerHTML = "<p>Your cart is empty.</p>";
+
+}
+
+cart.forEach(item => {
+
+total += item.price * item.quantity;
+
+const div = document.createElement("div");
+
+div.className = "cart-item";
+
+const name = document.createElement("span");
+
+name.textContent = `${item.name} - ₹${item.price}`;
+
+const controls = document.createElement("div");
+
+const decrease = document.createElement("button");
+
+decrease.textContent = "−";
+
+decrease.onclick = () => changeQuantity(item.id, -1);
+
+const quantity = document.createElement("span");
+
+quantity.textContent = ` ${item.quantity} `;
+
+const increase = document.createElement("button");
+
+increase.textContent = "+";
+
+increase.onclick = () => changeQuantity(item.id, 1);
+
+const remove = document.createElement("button");
+
+remove.textContent = "Remove";
+
+remove.onclick = () => removeItem(item.id);
+
+controls.append(decrease, quantity, increase, remove);
+
+div.append(name, controls);
+
+cartContainer.appendChild(div);
+
+});
+
+document.getElementById("cart-total").textContent = total;
+
+}
+
+
+/* CHANGE QUANTITY */
+
+function changeQuantity(id, amount) {
+
+const item = cart.find(product => product.id === id);
+
+if(!item) return;
+
+item.quantity += amount;
+
+if(item.quantity <= 0) {
+
+cart = cart.filter(product => product.id !== id);
+
+}
+
+saveCart();
+
+displayCart();
+
+}
+
+
+/* REMOVE ITEM */
+
+function removeItem(id) {
+
+cart = cart.filter(item => item.id !== id);
+
+saveCart();
+
+displayCart();
+
+}
+
+
+/* CLEAR CART */
+
+function clearCart() {
+
+cart = [];
+
+saveCart();
+
+displayCart();
+
+}
+
+
+/* ==================================
+   5. FORM VALIDATION
+================================== */
+
+document.getElementById("order-form").addEventListener("submit", function(event) {
+
+event.preventDefault();
+
+const name = document.getElementById("customer-name").value.trim();
+
+const mobile = document.getElementById("mobile").value.trim();
+
+const email = document.getElementById("email").value.trim();
+
+const message = document.getElementById("message").value.trim();
+
+const formMessage = document.getElementById("form-message");
+
+
+if(name.length < 2) {
+
+formMessage.style.color = "red";
+
+formMessage.textContent = "Please enter a valid name.";
+
+return;
+
+}
+
+
+if(!/^[6-9]\d{9}$/.test(mobile)) {
+
+formMessage.style.color = "red";
+
+formMessage.textContent = "Enter a valid 10-digit Indian mobile number.";
+
+return;
+
+}
+
+
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+
+formMessage.style.color = "red";
+
+formMessage.textContent = "Please enter a valid email address.";
+
+return;
+
+}
+
+
+if(message.length < 5) {
+
+formMessage.style.color = "red";
+
+formMessage.textContent = "Please enter your order details.";
+
+return;
+
+}
+
+
+formMessage.style.color = "green";
+
+formMessage.textContent = "Thank you! Your enquiry has been validated.";
+
+// This is a front-end demo; no order is sent to a bakery server.
+
+this.reset();
+
+});
+
+
+/* ==================================
+   6. INITIAL DISPLAY
+================================== */
+
+displayMenu(menuItems);
+
+displayCart();
+
+</script>
+
+</body>
+</html>
